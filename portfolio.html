@@ -284,7 +284,7 @@
 <header class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
-      <span class="kicker">Open to work · Philippines · Remote</span>
+      <span class="kicker">Open to work · Remote</span>
       <h1>I build the systems that keep teams running.</h1>
       <p class="sub">Automation engineer and Operations Manager for a US digital media company. I lead the team, and I build the bots, automations and apps it runs on every day.</p>
       <div class="ctas">
@@ -413,7 +413,9 @@
             <li>A product menu: the buyer picks an item, gets an order number and sends their payment proof.</li>
             <li>The seller gets the proof with Approve and Reject buttons, then replies with the item and the bot delivers it.</li>
             <li>Vouches only from buyers with a delivered order, one per order, and the seller checks each one before it reaches the vouch group.</li>
-            <li><code>/sales</code> totals for today, the week, the month and all time, plus a finder that flags public "looking for" posts so a person can follow up.</li>
+            <li>The seller runs it all from Telegram: <code>/products</code> adds, removes and replaces products, <code>/payment</code> sets the payment text and QR codes, and <code>/help</code> is a tap-through seller guide.</li>
+            <li><code>/watch</code> and <code>/leads</code> flag people in groups who publicly asked to buy, so a person can follow up. The bot never DMs or posts.</li>
+            <li><code>/sales</code> totals for today, the week, the month and all time, and it can show a partner's cut.</li>
             <li>A setup guide and SOP so a non-technical seller can run their own copy.</li>
           </ul></div>
         </div>
@@ -476,26 +478,27 @@
       <div>
         <span class="tag"><svg class="i"><use href="#i-discord"/></svg>Discord servers</span>
         <h3>Discord Server Builder</h3>
-        <p class="hook">One command builds a whole Discord server from a template, the same way every time.</p>
+        <p class="hook">Type <code>/build</code> and a Discord bot sets up a whole server from a template, the same way every time.</p>
         <div class="ba">
           <div class="b"><strong>The problem</strong><p>Setting up a team server by hand took hours of clicking roles, channels and permissions, and every server came out a little different.</p></div>
           <div class="a"><strong>What I built</strong><ul>
-            <li>A bot that builds roles in the right order, private channels, threads, pinned rules and webhooks.</li>
-            <li>Four templates, from a small community to a full team workspace.</li>
-            <li>Preview first, and it never deletes what is already there.</li>
+            <li>A Discord bot that builds roles in the right order, private channels, threads, pinned rules, forum posts and webhooks.</li>
+            <li>Templates from a small community to a full team workspace, plus game community servers with welcome art, how-to-play guides and onboarding.</li>
+            <li>It shows the full plan first and never deletes what is already there.</li>
+            <li>It built the live community servers for my Roblox studio Senverse and its games Parrying Grounds and Silkfang Arena.</li>
           </ul></div>
         </div>
         <ul class="results">
-          <li><b>11</b>roles</li>
-          <li><b>36</b>channels</li>
-          <li><b>15</b>threads, in minutes</li>
+          <li><b>3</b>live community servers</li>
+          <li><b>4</b>quick steps per build</li>
+          <li><b>0</b>things deleted, ever</li>
         </ul>
         <ul class="tools-row"><li>Python</li><li>discord.py</li><li>Discord API</li><li>Templates</li></ul>
       </div>
       <ol class="steps3">
-        <li><span>Pick a template, from a small community to a full team workspace.</span></li>
-        <li><span>Preview the plan. Nothing changes yet.</span></li>
-        <li><span>Type <code>yes</code>. Tested on a full team server: 11 roles, 36 channels and 15 threads, all with the right permissions.</span></li>
+        <li><span>Type <code>/build</code> in the new server and pick a template.</span></li>
+        <li><span>Four quick steps: roles, channels, who can see each channel, threads.</span></li>
+        <li><span>Check the full plan and click <strong>Build it</strong>. Run it again later and it only adds what is missing.</span></li>
       </ol>
     </article>
 
@@ -576,7 +579,7 @@
       <article class="mini c-app">
         <span class="badge"><svg class="i"><use href="#i-app"/></svg></span>
         <h3>Internal business apps</h3>
-        <p>A command center map with its own lock for each department, an encrypted credentials vault, a task dispatcher and profit trackers.</p>
+        <p>A command center map with its own lock for each department, an encrypted credentials vault, a Discord ticket bot that runs each new channel launch step by step and sets up its Trello boards, and profit trackers.</p>
         <div class="tools"><span>JavaScript</span><span>HTML</span><span>Vercel</span></div>
       </article>
       <article class="mini c-auto">
@@ -588,8 +591,8 @@
       <article class="mini c-auto">
         <span class="badge"><svg class="i"><use href="#i-auto"/></svg></span>
         <h3>AI daily research report</h3>
-        <p>A team of AI research agents writes a daily and weekly report on trends and ideas, with sources, and sends it to Discord and email.</p>
-        <div class="tools"><span>AI agents</span><span>Webhooks</span><span>Gmail</span></div>
+        <p>AI research agents write a daily and weekly report on trends and ideas, with sources, and post it to Discord by themselves on a schedule.</p>
+        <div class="tools"><span>AI agents</span><span>Python</span><span>Webhooks</span></div>
       </article>
       <article class="mini c-bot">
         <span class="badge"><svg class="i"><use href="#i-bot"/></svg></span>
@@ -663,7 +666,7 @@
 
 <footer>
   <div class="wrap">
-    <span>John Paul Maspara · Philippines · 2026</span>
+    <span>John Paul Maspara · 2026</span>
     <nav aria-label="Profiles">
       <a href="https://www.linkedin.com/in/johnpaulmaspara/" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://www.upwork.com/freelancers/~0175500c94d23423f6" target="_blank" rel="noopener">Upwork</a>
