@@ -402,6 +402,31 @@
       Full guide: PROJECT-TEMPLATE.md (kept on Cenri's PC only).
     -->
 
+    <article class="piece p-bot" id="work-invoices">
+      <div>
+        <span class="tag"><svg class="i"><use href="#i-bot"/></svg>Discord bots and apps</span>
+        <h3>Discord invoice tracker</h3>
+        <p class="hook">Send the bot an invoice and it lands in one clean expense sheet, already in US dollars.</p>
+        <div class="ba">
+          <div class="b"><strong>The problem</strong><p>Invoices were spread across Discord servers and DMs as pictures and PDFs. Someone had to find each one and type it into Excel by hand.</p></div>
+          <div class="a"><strong>What I built</strong><ul>
+            <li>A Discord bot: DM it an invoice or tag it in a server, and it saves the file, the amount, the date and where it came from.</li>
+            <li>Pesos and other currencies turn into US dollars at the live rate.</li>
+            <li>A web expense sheet with filters, totals, a next-month estimate and one-click Excel export, behind a sign-in.</li>
+          </ul></div>
+        </div>
+        <ul class="results">
+          <li><b>1 DM</b>to log an invoice</li>
+          <li><b>USD</b>at the live rate</li>
+          <li><b>1 click</b>to Excel</li>
+        </ul>
+        <ul class="tools-row"><li>Python</li><li>discord.py</li><li>aiohttp</li><li>SQLite</li><li>JavaScript</li><li>Railway</li></ul>
+      </div>
+      <div class="shot">
+        <img src="invoice-bot.jpg" alt="Expense sheet with sample data: invoices from three teams and a private message, amounts in US dollars with the original pesos underneath, status pills and totals at the top" loading="lazy" width="1200" height="640">
+      </div>
+    </article>
+
     <article class="piece p-bot" id="work-tgshop">
       <div>
         <span class="tag"><svg class="i"><use href="#i-bot"/></svg>Telegram bots</span>
