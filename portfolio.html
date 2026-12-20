@@ -28,6 +28,7 @@
     --web: #E0367A; --web-soft: #FFE6F0;
     --ops: #9C36B5; --ops-soft: #F6EAFA;
     --ai: #00A7D6; --ai-soft: #E0F6FC;
+    --vid: #D9302E; --shop: #B5651D; --design: #6741D9;
     /* Discord's own greys, only inside the mockups */
     --dc-side: #2B2D31; --dc-main: #313338; --dc-text: #DBDEE1; --dc-dim: #949BA4; --dc-hover: #404249;
   }
@@ -254,6 +255,77 @@
     .float { animation: none; }
     .top-btn { transition: none; }
   }
+
+  /* Motion pass (21 Dec): everything here is off for people who ask for less motion */
+  .prog { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 40; pointer-events: none; transform-origin: 0 50%; transform: scaleX(0);
+    background: linear-gradient(90deg, var(--discord), var(--bot), var(--auto), var(--web), var(--ops)); }
+  .hero > .wrap { position: relative; z-index: 1; }
+  .aura { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .aura i { position: absolute; width: 46vw; height: 46vw; max-width: 620px; max-height: 620px; border-radius: 50%; opacity: .5; will-change: transform; }
+  .aura i:nth-child(1) { left: -12%; top: -30%; background: radial-gradient(closest-side, rgba(88,101,242,.35), transparent); animation: drift1 18s ease-in-out infinite alternate; }
+  .aura i:nth-child(2) { right: -10%; bottom: -40%; background: radial-gradient(closest-side, rgba(224,54,122,.25), transparent); animation: drift2 22s ease-in-out infinite alternate; }
+  .aura i:nth-child(3) { left: 40%; top: 20%; width: 30vw; height: 30vw; background: radial-gradient(closest-side, rgba(11,158,142,.22), transparent); animation: drift1 26s ease-in-out infinite alternate-reverse; }
+  @keyframes drift1 { to { transform: translate(8vw, 6vh) scale(1.15); } }
+  @keyframes drift2 { to { transform: translate(-7vw, -5vh) scale(1.1); } }
+  .hero h1 .w { display: inline-block; animation: rise .8s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(var(--i) * 70ms); }
+  @keyframes rise { from { opacity: 0; transform: translateY(.45em) rotate(2deg); } }
+  .hero .sub, .hero .speed, .hero .ctas, .hero .kicker { animation: rise .8s cubic-bezier(.16,1,.3,1) both; }
+  .hero .kicker { animation-delay: 0s; } .hero .sub { animation-delay: .35s; } .hero .speed { animation-delay: .45s; } .hero .ctas { animation-delay: .55s; }
+  .hero .chips li { animation: pop .5s cubic-bezier(.34,1.56,.64,1) both; animation-delay: calc(.65s + var(--i) * 45ms); }
+  @keyframes pop { from { opacity: 0; transform: scale(.8) translateY(6px); } }
+  .stage { animation: bob 7s ease-in-out 1.2s infinite alternate; }
+  @keyframes bob { to { transform: translateY(-10px); } }
+  .btn { transition: background .2s, color .2s, transform .15s cubic-bezier(.2,.8,.2,1), box-shadow .2s; }
+  .btn:active { transform: scale(.97); }
+  .rv { opacity: 0; transform: translateY(26px); }
+  .rv.in { opacity: 1; transform: none; transition: opacity .7s ease-out, transform .8s cubic-bezier(.16,1,.3,1); transition-delay: calc(var(--i, 0) * 70ms); }
+  .group li { transition: transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s; }
+  .group.rv li { opacity: 0; transform: scale(.85); }
+  .group.rv.in li { opacity: 1; transform: none; transition: opacity .4s, transform .5s cubic-bezier(.34,1.56,.64,1); transition-delay: calc(.2s + var(--j) * 28ms); }
+  @media (hover: hover) {
+    .svc, .mini, .group, .exp { transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s, border-color .2s, background .2s; }
+    .svc:hover, .mini:hover, .group:hover { transform: translateY(-4px); box-shadow: 0 18px 36px -20px rgba(22,27,46,.35); }
+    .group li:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1.5px var(--c, var(--blue)), 0 6px 14px -8px rgba(22,27,46,.4); }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px -12px rgba(22,27,46,.6); }
+    .chips a, .chips li { transition: transform .2s cubic-bezier(.2,.8,.2,1); }
+    .chips a:hover { transform: translateY(-2px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .aura, .prog { display: none; }
+    .hero h1 .w, .hero .sub, .hero .speed, .hero .ctas, .hero .kicker, .hero .chips li, .stage { animation: none; }
+    .rv, .group.rv li { opacity: 1; transform: none; }
+    .svc:hover, .mini:hover, .group:hover, .btn:hover, .group li:hover, .chips a:hover { transform: none; }
+  }
+
+  /* Card carousel (21 Dec): JS adds .car-on, so without JS the list stays a normal list. */
+  .car-on { --cols: 2; --rows: 2; display: grid; grid-auto-flow: column; grid-template-columns: none; grid-template-rows: repeat(var(--rows), auto);
+    grid-auto-columns: calc((100% - (var(--cols) - 1) * 14px) / var(--cols)); gap: 14px; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scrollbar-width: none; padding: 6px 0 12px; margin-top: -6px; }
+  .car-on::-webkit-scrollbar { display: none; }
+  .car-on > * { scroll-snap-align: start; min-width: 0; }
+  .car-on:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; border-radius: 18px; }
+  .car-on .svc { grid-template-columns: 48px 1fr; align-content: start; padding: 20px; }
+  .car-on .svc .badge { width: 48px; height: 48px; grid-row: span 1; }
+  .car-on .svc p { grid-column: 1 / -1; }
+  .car-on .svc .side { grid-column: 1 / -1; grid-row: auto; text-align: left; order: 3; margin-top: 4px; }
+  .car-on .svc .quote { margin-right: 12px; }
+  .car-on .svc .ex { display: inline-block; }
+  #more .car-on { --cols: 4; --rows: 1; }
+  .car-nav { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 10px; }
+  .car-nav .arr { width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--ink); background: #fff; color: var(--ink); display: grid; place-items: center; cursor: pointer; transition: background .2s, color .2s, opacity .2s; }
+  .car-nav .arr svg { width: 20px; height: 20px; }
+  .car-nav .arr:hover:not(:disabled) { background: var(--ink); color: #fff; }
+  .car-nav .arr:disabled { opacity: .3; cursor: default; }
+  .car-nav .arr:focus-visible, .car-dots button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .car-dots { display: flex; gap: 2px; }
+  .car-dots.count { min-width: 64px; justify-content: center; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .car-dots button { width: 24px; height: 24px; border: 0; padding: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+  .car-dots button::before { content: ""; width: 9px; height: 9px; border-radius: 99px; background: var(--line); transition: width .25s, background .25s; }
+  .car-dots button[aria-current="true"]::before { width: 24px; background: var(--ink); }
+  .car-dots button[aria-current="true"] { width: 34px; }
+  @media (max-width: 1020px) { #more .car-on { --cols: 2; } }
+  @media (max-width: 760px) { .car-on, #more .car-on { --cols: 1; --rows: 1; } }
+  @media (prefers-reduced-motion: reduce) { .car-dots button::before, .car-nav .arr { transition: none; } }
 </style>
 </head>
 <body>
@@ -266,6 +338,9 @@
   <symbol id="i-web" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20M6 6.5h.01M9 6.5h.01"/></symbol>
   <symbol id="i-ops" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"/></symbol>
   <symbol id="i-ai" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></symbol>
+  <symbol id="i-shop" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-design" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.3-1-1.6-1-2.8 0-1 .8-1.5 1.8-1.5H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><path d="M7.5 11h.01M10 7.5h.01M14.5 7.5h.01"/></symbol>
   <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h6M7 13h10"/></symbol>
   <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
 </svg>
@@ -300,6 +375,10 @@
         <li style="--c:var(--bot)"><svg class="i"><use href="#i-bot"/></svg>Discord bots</li>
         <li style="--c:var(--ai)"><svg class="i"><use href="#i-ai"/></svg>AI pipelines</li>
         <li style="--c:var(--app)"><svg class="i"><use href="#i-app"/></svg>Dashboards and apps</li>
+        <li style="--c:var(--web)"><svg class="i"><use href="#i-web"/></svg>Websites</li>
+        <li style="--c:var(--vid)"><svg class="i"><use href="#i-video"/></svg>AI videos</li>
+        <li style="--c:var(--shop)"><svg class="i"><use href="#i-shop"/></svg>Online stores</li>
+        <li style="--c:var(--design)"><svg class="i"><use href="#i-design"/></svg>Graphic design</li>
       </ul>
     </div>
 
@@ -585,7 +664,7 @@
 <section class="block" id="more" aria-labelledby="more-title">
   <div class="wrap">
     <div class="head"><div><h2 id="more-title">More I've built</h2><p>From AI pipelines to the internal apps the team opens every morning.</p></div></div>
-    <div class="grid">
+    <div class="grid" data-car="More I've built">
       <article class="mini c-ai">
         <span class="badge"><svg class="i"><use href="#i-ai"/></svg></span>
         <h3>n8n + ComfyUI + RunPod pipeline</h3>
@@ -715,6 +794,77 @@ const io = new IntersectionObserver(entries => entries.forEach(e => {
 ['experience', 'work', 'more', 'stack', 'contact'].forEach(id => io.observe(document.getElementById(id)));
 const topBtn = document.querySelector('.top-btn');
 addEventListener('scroll', () => topBtn.classList.toggle('show', scrollY > 700), { passive: true });
+</script>
+<script>
+// Card carousel (21 Dec): Back / Next, dots, swipe, arrow keys. Works with reduced motion too.
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const ico = d => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
+  document.querySelectorAll('[data-car]').forEach(el => {
+    el.classList.add('car-on'); el.tabIndex = 0;
+    el.setAttribute('role', 'region'); el.setAttribute('aria-roledescription', 'carousel'); el.setAttribute('aria-label', el.dataset.car);
+    const nav = document.createElement('div'); nav.className = 'car-nav';
+    nav.innerHTML = '<button type="button" class="arr" aria-label="Back">' + ico('M15 5l-7 7 7 7') + '</button><div class="car-dots"></div><button type="button" class="arr" aria-label="Next">' + ico('M9 5l7 7-7 7') + '</button>';
+    el.after(nav);
+    const [prev, dots, next] = nav.children;
+    const gap = () => parseFloat(getComputedStyle(el).columnGap) || 0;
+    const step = () => el.clientWidth + gap();
+    const pages = () => Math.max(1, Math.ceil((el.scrollWidth + gap()) / step() - .05));
+    const cur = () => el.scrollLeft >= el.scrollWidth - el.clientWidth - 2 ? pages() - 1 : Math.round(el.scrollLeft / step());
+    const go = i => el.scrollTo({ left: Math.max(0, Math.min(pages() - 1, i)) * step(), behavior: still.matches ? 'auto' : 'smooth' });
+    const draw = () => {
+      const n = pages(), c = cur();
+      dots.classList.toggle('count', n > 6);
+      if (n > 6) { dots.textContent = (c + 1) + ' / ' + n; dots.setAttribute('aria-live', 'polite'); }
+      else if (dots.children.length !== n) {
+        dots.innerHTML = '';
+        for (let i = 0; i < n; i++) { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Page ' + (i + 1) + ' of ' + n); b.onclick = () => go(i); dots.append(b); }
+      }
+      if (n <= 6) [...dots.children].forEach((b, i) => b.setAttribute('aria-current', i === c));
+      prev.disabled = c === 0; next.disabled = c === n - 1; nav.hidden = n < 2;
+    };
+    prev.onclick = () => go(cur() - 1); next.onclick = () => go(cur() + 1);
+    el.addEventListener('keydown', e => { if (e.target !== el) return; if (e.key === 'ArrowRight') { e.preventDefault(); go(cur() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur() - 1); } });
+    let raf = 0; const later = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); };
+    el.addEventListener('scroll', later, { passive: true }); addEventListener('resize', later);
+    draw();
+  });
+})();
+</script>
+<script>
+// Motion pass (21 Dec): reveals, headline, counters, progress bar. Skipped for people who ask for less motion.
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const hero = document.querySelector('.hero');
+  if (hero) {
+    const aura = document.createElement('div'); aura.className = 'aura'; aura.setAttribute('aria-hidden', 'true');
+    aura.innerHTML = '<i></i><i></i><i></i>'; hero.prepend(aura);
+    const h1 = hero.querySelector('h1');
+    if (h1) { h1.setAttribute('aria-label', h1.textContent); let n = 0;
+      h1.innerHTML = h1.textContent.trim().split(/\s+/).map(w => `<span class="w" aria-hidden="true" style="--i:${n++}">${w}</span>`).join(' '); }
+    hero.querySelectorAll('.chips li').forEach((li, i) => li.style.setProperty('--i', i));
+  }
+  const bar = document.createElement('div'); bar.className = 'prog'; document.body.append(bar);
+  let ticking = false;
+  addEventListener('scroll', () => { if (ticking) return; ticking = true; requestAnimationFrame(() => {
+    const max = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`; ticking = false; }); }, { passive: true });
+  // Count up the bigger result numbers once they are on screen.
+  const count = b => { const m = b.textContent.trim().match(/^(~?)(\d+)(M?\+?)$/); if (!m || +m[2] < 3) return;
+    const end = +m[2], t0 = performance.now();
+    const step = t => { const p = Math.min(1, (t - t0) / 1100); b.textContent = m[1] + Math.round(end * (1 - Math.pow(1 - p, 3))) + m[3]; if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step); };
+  const sel = '.car-on, .nums > div, .block .head, .svc, .piece, .mini, .group, .exp, .steps3 li, .results li, .end, details, .phones, .ba';
+  const els = [...document.querySelectorAll(sel)].filter(el => !el.closest('.hero') && !(el.closest('.car-on') && !el.matches('.car-on')) && el.getBoundingClientRect().top > innerHeight * .9);
+  const seen = new Map();
+  els.forEach(el => { const p = el.parentElement, i = seen.get(p) || 0; seen.set(p, i + 1); el.style.setProperty('--i', Math.min(i, 6)); el.classList.add('rv');
+    el.querySelectorAll(':scope li').forEach((li, j) => li.style.setProperty('--j', j)); });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const el = e.target; io.unobserve(el);
+    el.classList.add('in');
+    setTimeout(() => { el.classList.remove('rv', 'in'); el.style.removeProperty('--i'); }, 1400); }), { rootMargin: '0px 0px -8% 0px' });
+  els.forEach(el => io.observe(el));
+  const nio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { nio.unobserve(e.target); setTimeout(() => count(e.target), 250); } }), { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('.results b, .nums b').forEach(b => nio.observe(b));
+})();
 </script>
 </body>
 </html>
